@@ -1,0 +1,317 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../theme/app_theme.dart';
+import '../controllers/home_controller.dart';
+import '../widgets/widgets.dart';
+import 'my_reports_screen.dart';
+import 'notifications_screen.dart';
+import 'profile_screen.dart';
+
+/// ---------------------------------------------------------------------------
+/// Layout constants for screen rhythm.
+/// ---------------------------------------------------------------------------
+class _Space {
+  static const double xs = 4;
+  static const double sm = 8;
+  static const double md = 12;
+  static const double lg = 16;
+  static const double xl = 24;
+  static const double section = 28;
+}
+
+/// ---------------------------------------------------------------------------
+/// Shell with bottom navigation
+/// ---------------------------------------------------------------------------
+class MainNavigationContainer extends StatelessWidget {
+  const MainNavigationContainer({super.key});
+
+  static const List<Widget> _pages = [
+    HomeScreen(),
+    MyReportsScreen(),
+    NotificationsScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final homeController = Get.find<HomeController>();
+
+    return Scaffold(
+      backgroundColor: AppTheme.backgroundLight,
+      body: Obx(() => IndexedStack(
+        index: homeController.currentIndex.value,
+        children: _pages,
+      )),
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(top: BorderSide(color: AppTheme.borderLight)),
+        ),
+        child: Obx(() {
+          final index = homeController.currentIndex.value;
+          final count = homeController.notificationCount.value;
+
+          return NavigationBar(
+            selectedIndex: index,
+            onDestinationSelected: homeController.changePage,
+            backgroundColor: Colors.white,
+            surfaceTintColor: Colors.transparent,
+            indicatorColor: const Color(0xFFE0F2FE),
+            elevation: 0,
+            height: 68,
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+            labelTextStyle: WidgetStateProperty.resolveWith((states) {
+              final selected = states.contains(WidgetState.selected);
+              return GoogleFonts.inter(
+                fontSize: 12,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                color: selected ? AppTheme.primaryNavy : AppTheme.textMuted,
+              );
+            }),
+            destinations: [
+              const NavigationDestination(
+                icon: Icon(Icons.home_outlined, color: AppTheme.textMuted),
+                selectedIcon: Icon(Icons.home_rounded, color: AppTheme.primaryNavy),
+                label: 'Home',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.assignment_outlined, color: AppTheme.textMuted),
+                selectedIcon: Icon(Icons.assignment_rounded, color: AppTheme.primaryNavy),
+                label: 'Reports',
+              ),
+              NavigationDestination(
+                icon: _BadgedIcon(
+                  icon: Icons.notifications_none_rounded,
+                  count: count,
+                  color: AppTheme.textMuted,
+                ),
+                selectedIcon: _BadgedIcon(
+                  icon: Icons.notifications_rounded,
+                  count: count,
+                  color: AppTheme.primaryNavy,
+                ),
+                label: 'Alerts',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.person_outline_rounded, color: AppTheme.textMuted),
+                selectedIcon: Icon(Icons.person_rounded, color: AppTheme.primaryNavy),
+                label: 'Profile',
+              ),
+            ],
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _BadgedIcon extends StatelessWidget {
+  final IconData icon;
+  final int count;
+  final Color color;
+
+  const _BadgedIcon({
+    required this.icon,
+    required this.count,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Badge(
+      isLabelVisible: count > 0,
+      backgroundColor: Colors.redAccent,
+      label: Text(
+        count > 9 ? '9+' : '$count',
+        style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.bold),
+      ),
+      child: Icon(icon, color: color),
+    );
+  }
+}
+
+/// ---------------------------------------------------------------------------
+/// Home screen using modular widgets
+/// ---------------------------------------------------------------------------
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+
+    final double hPad = width < 360 ? 16 : 20;
+    final int categoryColumns = width < 340 ? 3 : 4;
+
+    final clampedScaler = MediaQuery.textScalerOf(context)
+        .clamp(minScaleFactor: 1.0, maxScaleFactor: 1.2);
+
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: clampedScaler),
+      child: Scaffold(
+        backgroundColor: AppTheme.backgroundLight,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(hPad, _Space.md, hPad, _Space.xl),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const _HomeHeader(),
+                    const SizedBox(height: _Space.lg),
+                    const ProfileCard(),
+                    const SizedBox(height: _Space.lg),
+                    const ReportBanner(),
+                    const SizedBox(height: _Space.section),
+
+                    const SectionHeader(
+                      title: 'Overview',
+                      trailing: 'Fall Semester 2024',
+                    ),
+                    const SizedBox(height: _Space.md),
+                    const _OverviewRow(),
+                    const SizedBox(height: _Space.section),
+
+                    const SectionHeader(
+                      title: 'Quick Report',
+                      trailing: '8 categories',
+                      trailingIsAction: true,
+                    ),
+                    const SizedBox(height: _Space.md),
+                    CategoryGrid(columns: categoryColumns),
+                    const SizedBox(height: _Space.section),
+
+                    const SectionHeader(
+                      title: 'Recent Activity',
+                      trailing: 'View all',
+                      trailingIsAction: true,
+                      showLiveBadge: true,
+                    ),
+                    const SizedBox(height: _Space.md),
+                    const ActivityCard(
+                      ticketId: '#CF-1048',
+                      statusLabel: 'In Progress',
+                      statusBg: AppTheme.inProgressBg,
+                      statusTextColor: AppTheme.inProgressText,
+                      title: 'AC not cooling properly in CS Lab 2',
+                      snippet: 'Unit 3 displaying error code E4 and blowing ambient air.',
+                      location: 'Block B, 2nd Floor, Room 204',
+                      timeAgo: '2 hours ago',
+                    ),
+                    const SizedBox(height: _Space.md),
+                    const ActivityCard(
+                      ticketId: '#CF-1042',
+                      statusLabel: 'Assigned',
+                      statusBg: AppTheme.assignedBg,
+                      statusTextColor: AppTheme.assignedText,
+                      title: 'Broken desk chair with exposed nail',
+                      snippet: 'Safety hazard near row 4 seating, wooden backrest loose.',
+                      location: 'Lecture Hall 4',
+                      timeAgo: 'Yesterday',
+                    ),
+                    const SizedBox(height: _Space.md),
+                    const ActivityCard(
+                      ticketId: '#CF-1035',
+                      statusLabel: 'Resolved',
+                      statusBg: AppTheme.resolvedBg,
+                      statusTextColor: AppTheme.resolvedText,
+                      title: 'Water leakage in 1st Floor Restroom',
+                      snippet: 'Main valve replaced and tested under standard pressure.',
+                      location: 'Admin Complex',
+                      timeAgo: 'Oct 14',
+                    ),
+                    const SizedBox(height: _Space.xl),
+                    const MaintenanceNotice(),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final homeController = Get.find<HomeController>();
+
+    return Row(
+      children: [
+        const Expanded(child: AppLogoHeader()),
+        Obx(() => IconButton(
+          tooltip: 'Notifications',
+          onPressed: () => homeController.changePage(2),
+          icon: Badge(
+            isLabelVisible: homeController.notificationCount.value > 0,
+            backgroundColor: Colors.redAccent,
+            label: Text(
+              homeController.notificationCount.value > 9
+                  ? '9+'
+                  : '${homeController.notificationCount.value}',
+              style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.bold),
+            ),
+            child: const Icon(
+              Icons.notifications_none_rounded,
+              color: AppTheme.primaryNavy,
+              size: 26,
+            ),
+          ),
+        )),
+      ],
+    );
+  }
+}
+
+class _OverviewRow extends StatelessWidget {
+  const _OverviewRow();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: StatCard(
+            title: 'Open',
+            count: '2',
+            subtitle: 'Under review',
+            icon: Icons.assignment_outlined,
+            bgColor: AppTheme.openBg,
+            textColor: AppTheme.openText,
+          ),
+        ),
+        SizedBox(width: _Space.sm),
+        Expanded(
+          child: StatCard(
+            title: 'In Progress',
+            count: '1',
+            subtitle: 'Work ongoing',
+            icon: Icons.hourglass_top_rounded,
+            bgColor: AppTheme.inProgressBg,
+            textColor: AppTheme.inProgressText,
+          ),
+        ),
+        SizedBox(width: _Space.sm),
+        Expanded(
+          child: StatCard(
+            title: 'Resolved',
+            count: '5',
+            subtitle: 'Completed',
+            icon: Icons.check_circle_outline_rounded,
+            bgColor: AppTheme.resolvedBg,
+            textColor: AppTheme.resolvedText,
+          ),
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "497265702973",
+    "project_id": "campus-fix-9565f",
+    "storage_bucket": "campus-fix-9565f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:497265702973:android:04851986b4997dc753d254",
+        "android_client_info": {
+          "package_name": "com.example.campus_fix"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxZu3ZBUJEhwuUZP4HM2_dMfw7PyOcTWA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
