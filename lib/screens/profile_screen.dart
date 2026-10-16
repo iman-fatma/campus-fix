@@ -44,7 +44,8 @@ class ProfileScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: const Color(0xFFE0F2FE),
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: const Color(0xFFBAE6FD), width: 2),
+                          border: Border.all(
+                              color: const Color(0xFFBAE6FD), width: 2),
                         ),
                         alignment: Alignment.center,
                         child: Text(
@@ -67,7 +68,8 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: AppTheme.primaryNavy.withAlpha(20),
                           borderRadius: BorderRadius.circular(12),
@@ -97,15 +99,19 @@ class ProfileScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       _buildInfoRow(
-                        icon: Icons.domain_rounded,
-                        label: 'Dept ID',
-                        value: user.displayDeptId,
+                        icon: Icons.badge_outlined,
+                        label: 'Registration No',
+                        value: user.studentId.isNotEmpty
+                            ? user.studentId
+                            : 'Not set',
                       ),
                       const Divider(height: 24),
                       _buildInfoRow(
-                        icon: Icons.badge_outlined,
-                        label: 'Student / Staff ID',
-                        value: user.studentId.isNotEmpty ? user.studentId : user.displayDeptId,
+                        icon: Icons.school_outlined,
+                        label: 'Department',
+                        value: user.department.isNotEmpty
+                            ? user.department
+                            : 'Not set',
                       ),
                       const Divider(height: 24),
                       _buildInfoRow(
@@ -115,15 +121,9 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       const Divider(height: 24),
                       _buildInfoRow(
-                        icon: Icons.school_outlined,
-                        label: 'Department',
-                        value: user.department.isNotEmpty ? user.department : 'Computer Science',
-                      ),
-                      const Divider(height: 24),
-                      _buildInfoRow(
                         icon: Icons.account_balance_outlined,
                         label: 'University',
-                        value: 'Northbridge University',
+                        value: 'KFUEIT',
                       ),
                     ],
                   ),

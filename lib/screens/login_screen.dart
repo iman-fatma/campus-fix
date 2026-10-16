@@ -5,7 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../theme/app_theme.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/widgets.dart';
+import '../widgets/google_sign_in_button.dart';
 import 'register_screen.dart';
+import 'forgot_password_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -35,13 +37,11 @@ class _LoginScreenState extends State<LoginScreen> {
       final prefs = await SharedPreferences.getInstance();
       final remember = prefs.getBool('remember_me') ?? false;
       final savedEmail = prefs.getString('saved_email');
-      if (remember && savedEmail != null && savedEmail.isNotEmpty) {
-        if (mounted) {
-          setState(() {
-            _rememberMe = true;
-            _emailController.text = savedEmail;
-          });
-        }
+      if (remember && savedEmail != null && savedEmail.isNotEmpty && mounted) {
+        setState(() {
+          _rememberMe = true;
+          _emailController.text = savedEmail;
+        });
       }
     } catch (_) {}
   }
@@ -56,12 +56,15 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
-
     await _authController.login(
       email: _emailController.text.trim(),
       password: _passwordController.text,
       remember: _rememberMe,
     );
+  }
+
+  void _openForgotPassword() {
+    Get.to(() => ForgotPasswordScreen(initialEmail: _emailController.text));
   }
 
   @override
@@ -77,13 +80,9 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 12),
-                
-                // Reusable Header Logo Widget
                 const AppLogoHeader(),
-                
                 const SizedBox(height: 32),
 
-                // Welcome Back Title & Subtitle
                 Text(
                   'Welcome back',
                   style: GoogleFonts.inter(
@@ -95,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Sign in with your Northbridge University account to manage campus reports.',
+                  'Sign in with your KFUEIT account to manage campus reports.',
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     height: 1.4,
@@ -104,9 +103,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 32),
 
-                // Error alert message using GetX reactive string
                 Obx(() {
-                  if (_authController.errorMessage.isEmpty) return const SizedBox.shrink();
+                  if (_authController.errorMessage.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
                   return Container(
                     width: double.infinity,
                     margin: const EdgeInsets.only(bottom: 16),
@@ -123,12 +123,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   );
                 }),
 
-                // Reusable University Email Field
                 CustomTextField(
                   label: 'University email',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  hintText: 'student@northbridge.edu',
+                  hintText: 'student@kfueit.edu.pk',
                   prefixIcon: Icons.mail_outline_rounded,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
@@ -142,7 +141,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // Reusable Password Field
                 CustomTextField(
                   label: 'Password',
                   controller: _passwordController,
@@ -150,11 +148,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   hintText: '••••••••••••',
                   prefixIcon: Icons.lock_outline_rounded,
                   suffixIcon: TextButton(
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
-                    },
+                    onPressed: () =>
+                        setState(() => _obscurePassword = !_obscurePassword),
                     child: Text(
                       _obscurePassword ? 'Show' : 'Hide',
                       style: GoogleFonts.inter(
@@ -173,7 +168,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 14),
 
-                // Checkbox & Forgot Password Row
                 Row(
                   children: [
                     SizedBox(
@@ -185,11 +179,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        onChanged: (val) {
-                          setState(() {
-                            _rememberMe = val ?? true;
-                          });
-                        },
+                        onChanged: (val) =>
+                            setState(() => _rememberMe = val ?? false),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -203,18 +194,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const Spacer(),
                     GestureDetector(
-                      onTap: () {
-                        Get.snackbar(
-                          'Password Reset',
-                          'A password reset link has been sent to your email.',
-                          snackPosition: SnackPosition.TOP,
-                          backgroundColor: AppTheme.primaryNavy,
-                          colorText: Colors.white,
-                          margin: const EdgeInsets.all(16),
-                          borderRadius: 12,
-                          icon: const Icon(Icons.mark_email_read_rounded, color: Colors.cyanAccent),
-                        );
-                      },
+                      onTap: _openForgotPassword,
                       child: Text(
                         'Forgot password?',
                         style: GoogleFonts.inter(
@@ -228,15 +208,38 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                // Reusable Log In Button with GetX Reactive Loading State
                 Obx(() => CustomButton(
                   text: 'Log in',
                   isLoading: _authController.isLoading.value,
                   onPressed: _handleLogin,
                 )),
+                const SizedBox(height: 20),
+
+                // Divider
+                Row(
+                  children: [
+                    Expanded(child: Divider(color: Colors.grey.shade300)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        'or',
+                        style: GoogleFonts.inter(
+                          fontSize: 13,
+                          color: AppTheme.textMuted,
+                        ),
+                      ),
+                    ),
+                    Expanded(child: Divider(color: Colors.grey.shade300)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+
+                Obx(() => GoogleSignInButton(
+                  isLoading: _authController.isLoading.value,
+                  onPressed: _authController.signInWithGoogle,
+                )),
                 const SizedBox(height: 24),
 
-                // Create Account Prompt Row with GetX Navigation
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -249,9 +252,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () {
-                          Get.to(() => const RegisterScreen());
-                        },
+                        onTap: () => Get.to(() => const RegisterScreen()),
                         child: Text(
                           'Create an account',
                           style: GoogleFonts.inter(
@@ -266,17 +267,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 36),
 
-                // Bottom Notice Box
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: const Color(0xFFEFF6FF),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: const Color(0xFFDBEAFE),
-                      width: 1,
-                    ),
+                    border: Border.all(color: const Color(0xFFDBEAFE), width: 1),
                   ),
                   child: Text(
                     'Use your official university email. CampusFix never shares your student credentials with maintenance teams.',

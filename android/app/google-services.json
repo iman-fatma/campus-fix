@@ -12,7 +12,20 @@
           "package_name": "com.example.campus_fix"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "497265702973-datfsb7om0kteb73jbmnf3bl2e3q33o3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.campus_fix",
+            "certificate_hash": "132be52cfe43916f41ae15ae2141ab61cb29b872"
+          }
+        },
+        {
+          "client_id": "497265702973-lbsl0a49av0j6l3oss3p6ck0audrlgeq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDxZu3ZBUJEhwuUZP4HM2_dMfw7PyOcTWA"
@@ -20,7 +33,55 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "497265702973-lbsl0a49av0j6l3oss3p6ck0audrlgeq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "497265702973-v1ttj97jjdq25abfmomb5uhiugvn6gl2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.campusFix"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:497265702973:android:09a5fb8541992bc553d254",
+        "android_client_info": {
+          "package_name": "com.example.campus_fix_admin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "497265702973-lbsl0a49av0j6l3oss3p6ck0audrlgeq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxZu3ZBUJEhwuUZP4HM2_dMfw7PyOcTWA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "497265702973-lbsl0a49av0j6l3oss3p6ck0audrlgeq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "497265702973-v1ttj97jjdq25abfmomb5uhiugvn6gl2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.campusFix"
+              }
+            }
+          ]
         }
       }
     }
