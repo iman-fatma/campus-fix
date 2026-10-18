@@ -1,6 +1,11 @@
+import 'package:campus_fix/screens/report_detail%20_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../controllers/reports_controller.dart';
 import '../theme/app_theme.dart';
+import '../utils/ticket_ui.dart';
 import '../widgets/widgets.dart';
 
 class MyReportsScreen extends StatelessWidget {
@@ -8,6 +13,8 @@ class MyReportsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reports = Get.find<ReportsController>();
+
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
       appBar: AppBar(
@@ -23,43 +30,72 @@ class MyReportsScreen extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Text(
-              'Submitted Maintenance Tickets',
-              style: GoogleFonts.inter(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: AppTheme.textDark,
-              ),
-            ),
-            const SizedBox(height: 12),
-            const TicketCard(
-              id: '#CF-1048',
-              title: 'AC not cooling properly in CS Lab 2',
-              status: 'In Progress',
-              statusBg: AppTheme.inProgressBg,
-              statusColor: AppTheme.inProgressText,
-              date: '2 hours ago',
-            ),
-            const TicketCard(
-              id: '#CF-1042',
-              title: 'Broken desk chair with exposed nail',
-              status: 'Assigned',
-              statusBg: AppTheme.assignedBg,
-              statusColor: AppTheme.assignedText,
-              date: 'Yesterday',
-            ),
-            const TicketCard(
-              id: '#CF-1035',
-              title: 'Water leakage in 1st Floor Restroom',
-              status: 'Resolved',
-              statusBg: AppTheme.resolvedBg,
-              statusColor: AppTheme.resolvedText,
-              date: 'Oct 14',
-            ),
-          ],
+        child: Obx(() {
+          if (reports.isLoading.value && reports.tickets.isEmpty) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final error = reports.errorMessage.value;
+          if (error != null && reports.tickets.isEmpty) {
+            return _message(error);
+          }
+
+          final tickets = reports.tickets;
+          if (tickets.isEmpty) {
+            return _message(
+              'You have not submitted any reports yet.\n'
+                  'Pick a category on the home screen to report an issue.',
+            );
+          }
+
+          return ListView.builder(
+            padding: const EdgeInsets.all(20),
+            itemCount: tickets.length + 1, // +1 for the heading
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    'Submitted Maintenance Tickets',
+                    style: GoogleFonts.inter(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.textDark,
+                    ),
+                  ),
+                );
+              }
+
+              final t = tickets[index - 1];
+              final style = TicketStatusStyle.of(t.status);
+
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => Get.to(() => ReportDetailScreen(ticket: t)),
+                child: TicketCard(
+                  id: t.ticketNumber,
+                  title: t.title,
+                  status: style.label,
+                  statusBg: style.bg,
+                  statusColor: style.text,
+                  date: timeAgo(t.createdAt),
+                ),
+              );
+            },
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _message(String text) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: GoogleFonts.inter(fontSize: 14, color: AppTheme.textDark),
         ),
       ),
     );

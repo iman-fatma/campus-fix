@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>CampusFix needs your location to attach it to your complaint.</string>
+<key>NSCameraUsageDescription</key>
+<string>CampusFix needs the camera to take a photo of the issue.</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>CampusFix needs photo access to attach an image to your complaint.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

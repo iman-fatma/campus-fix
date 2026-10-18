@@ -1,12 +1,17 @@
+import 'package:campus_fix/screens/report_detail%20_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import '../controllers/home_controller.dart';
+import '../controllers/reports_controller.dart';
+import '../utils/ticket_ui.dart';
+import '../widgets/category_picker_sheet.dart';
 import '../widgets/widgets.dart';
 import 'my_reports_screen.dart';
 import 'notifications_screen.dart';
 import 'profile_screen.dart';
+import 'report_complaint_screen.dart';
 
 /// ---------------------------------------------------------------------------
 /// Layout constants for screen rhythm.
@@ -18,6 +23,11 @@ class _Space {
   static const double lg = 16;
   static const double xl = 24;
   static const double section = 28;
+}
+
+/// One place that starts the report flow for a category.
+void _openReport(String category) {
+  Get.to(() => ReportComplaintScreen(category: category));
 }
 
 /// ---------------------------------------------------------------------------
@@ -35,6 +45,8 @@ class MainNavigationContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Registered once here; Home and My Reports read it with Get.find.
+    Get.put(ReportsController());
     final homeController = Get.find<HomeController>();
 
     return Scaffold(
@@ -72,12 +84,15 @@ class MainNavigationContainer extends StatelessWidget {
             destinations: [
               const NavigationDestination(
                 icon: Icon(Icons.home_outlined, color: AppTheme.textMuted),
-                selectedIcon: Icon(Icons.home_rounded, color: AppTheme.primaryNavy),
+                selectedIcon:
+                Icon(Icons.home_rounded, color: AppTheme.primaryNavy),
                 label: 'Home',
               ),
               const NavigationDestination(
-                icon: Icon(Icons.assignment_outlined, color: AppTheme.textMuted),
-                selectedIcon: Icon(Icons.assignment_rounded, color: AppTheme.primaryNavy),
+                icon:
+                Icon(Icons.assignment_outlined, color: AppTheme.textMuted),
+                selectedIcon: Icon(Icons.assignment_rounded,
+                    color: AppTheme.primaryNavy),
                 label: 'Reports',
               ),
               NavigationDestination(
@@ -94,8 +109,10 @@ class MainNavigationContainer extends StatelessWidget {
                 label: 'Alerts',
               ),
               const NavigationDestination(
-                icon: Icon(Icons.person_outline_rounded, color: AppTheme.textMuted),
-                selectedIcon: Icon(Icons.person_rounded, color: AppTheme.primaryNavy),
+                icon: Icon(Icons.person_outline_rounded,
+                    color: AppTheme.textMuted),
+                selectedIcon:
+                Icon(Icons.person_rounded, color: AppTheme.primaryNavy),
                 label: 'Profile',
               ),
             ],
@@ -165,7 +182,22 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: _Space.lg),
                     const ProfileCard(),
                     const SizedBox(height: _Space.lg),
-                    const ReportBanner(),
+
+                    // "Report an issue" banner -> category picker.
+                    // AbsorbPointer lets this wrapper catch taps on the whole
+                    // banner whatever ReportBanner does internally.
+                    Semantics(
+                      button: true,
+                      label: 'Report an issue',
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => CategoryPickerSheet.show(
+                          context,
+                          onSelected: _openReport,
+                        ),
+                        child: const AbsorbPointer(child: ReportBanner()),
+                      ),
+                    ),
                     const SizedBox(height: _Space.section),
 
                     const SectionHeader(
@@ -182,7 +214,10 @@ class HomeScreen extends StatelessWidget {
                       trailingIsAction: true,
                     ),
                     const SizedBox(height: _Space.md),
-                    CategoryGrid(columns: categoryColumns),
+                    CategoryGrid(
+                      columns: categoryColumns,
+                      onCategorySelected: _openReport,
+                    ),
                     const SizedBox(height: _Space.section),
 
                     const SectionHeader(
@@ -192,38 +227,7 @@ class HomeScreen extends StatelessWidget {
                       showLiveBadge: true,
                     ),
                     const SizedBox(height: _Space.md),
-                    const ActivityCard(
-                      ticketId: '#CF-1048',
-                      statusLabel: 'In Progress',
-                      statusBg: AppTheme.inProgressBg,
-                      statusTextColor: AppTheme.inProgressText,
-                      title: 'AC not cooling properly in CS Lab 2',
-                      snippet: 'Unit 3 displaying error code E4 and blowing ambient air.',
-                      location: 'Block B, 2nd Floor, Room 204',
-                      timeAgo: '2 hours ago',
-                    ),
-                    const SizedBox(height: _Space.md),
-                    const ActivityCard(
-                      ticketId: '#CF-1042',
-                      statusLabel: 'Assigned',
-                      statusBg: AppTheme.assignedBg,
-                      statusTextColor: AppTheme.assignedText,
-                      title: 'Broken desk chair with exposed nail',
-                      snippet: 'Safety hazard near row 4 seating, wooden backrest loose.',
-                      location: 'Lecture Hall 4',
-                      timeAgo: 'Yesterday',
-                    ),
-                    const SizedBox(height: _Space.md),
-                    const ActivityCard(
-                      ticketId: '#CF-1035',
-                      statusLabel: 'Resolved',
-                      statusBg: AppTheme.resolvedBg,
-                      statusTextColor: AppTheme.resolvedText,
-                      title: 'Water leakage in 1st Floor Restroom',
-                      snippet: 'Main valve replaced and tested under standard pressure.',
-                      location: 'Admin Complex',
-                      timeAgo: 'Oct 14',
-                    ),
+                    const _RecentActivity(),
                     const SizedBox(height: _Space.xl),
                     const MaintenanceNotice(),
                   ],
@@ -257,7 +261,8 @@ class _HomeHeader extends StatelessWidget {
               homeController.notificationCount.value > 9
                   ? '9+'
                   : '${homeController.notificationCount.value}',
-              style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.bold),
+              style: GoogleFonts.inter(
+                  fontSize: 10, fontWeight: FontWeight.bold),
             ),
             child: const Icon(
               Icons.notifications_none_rounded,
@@ -271,40 +276,43 @@ class _HomeHeader extends StatelessWidget {
   }
 }
 
+/// Live counts from the student's real reports.
 class _OverviewRow extends StatelessWidget {
   const _OverviewRow();
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    final reports = Get.find<ReportsController>();
+
+    return Obx(() => Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: StatCard(
             title: 'Open',
-            count: '2',
+            count: '${reports.openCount}',
             subtitle: 'Under review',
             icon: Icons.assignment_outlined,
             bgColor: AppTheme.openBg,
             textColor: AppTheme.openText,
           ),
         ),
-        SizedBox(width: _Space.sm),
+        const SizedBox(width: _Space.sm),
         Expanded(
           child: StatCard(
             title: 'In Progress',
-            count: '1',
+            count: '${reports.inProgressCount}',
             subtitle: 'Work ongoing',
             icon: Icons.hourglass_top_rounded,
             bgColor: AppTheme.inProgressBg,
             textColor: AppTheme.inProgressText,
           ),
         ),
-        SizedBox(width: _Space.sm),
+        const SizedBox(width: _Space.sm),
         Expanded(
           child: StatCard(
             title: 'Resolved',
-            count: '5',
+            count: '${reports.resolvedCount}',
             subtitle: 'Completed',
             icon: Icons.check_circle_outline_rounded,
             bgColor: AppTheme.resolvedBg,
@@ -312,6 +320,100 @@ class _OverviewRow extends StatelessWidget {
           ),
         ),
       ],
+    ));
+  }
+}
+
+/// The student's three most recent reports. Tap one to open its details.
+class _RecentActivity extends StatelessWidget {
+  const _RecentActivity();
+
+  @override
+  Widget build(BuildContext context) {
+    final reports = Get.find<ReportsController>();
+
+    return Obx(() {
+      if (reports.isLoading.value && reports.tickets.isEmpty) {
+        return const Padding(
+          padding: EdgeInsets.symmetric(vertical: 24),
+          child: Center(child: CircularProgressIndicator()),
+        );
+      }
+
+      final error = reports.errorMessage.value;
+      if (error != null && reports.tickets.isEmpty) {
+        return _InfoBox(icon: Icons.error_outline_rounded, text: error);
+      }
+
+      final recent = reports.recent;
+      if (recent.isEmpty) {
+        return const _InfoBox(
+          icon: Icons.inbox_outlined,
+          text: 'No reports yet.\n'
+              'Pick a category above to report your first issue.',
+        );
+      }
+
+      return Column(
+        children: [
+          for (int i = 0; i < recent.length; i++) ...[
+            if (i > 0) const SizedBox(height: _Space.md),
+            _activityCard(recent[i]),
+          ],
+        ],
+      );
+    });
+  }
+
+  Widget _activityCard(ticket) {
+    final style = TicketStatusStyle.of(ticket.status);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => Get.to(() => ReportDetailScreen(ticket: ticket)),
+      child: ActivityCard(
+        ticketId: ticket.ticketNumber,
+        statusLabel: style.label,
+        statusBg: style.bg,
+        statusTextColor: style.text,
+        title: ticket.title,
+        snippet: ticket.description,
+        location: ticket.location,
+        timeAgo: timeAgo(ticket.createdAt),
+      ),
+    );
+  }
+}
+
+class _InfoBox extends StatelessWidget {
+  final IconData icon;
+  final String text;
+
+  const _InfoBox({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(_Space.xl),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppTheme.borderLight),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 32, color: AppTheme.textMuted),
+          const SizedBox(height: _Space.sm),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.inter(
+              fontSize: 13,
+              color: AppTheme.textMuted,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
