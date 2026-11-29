@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import '../controllers/home_controller.dart';
+import 'package:campus_fix/controllers/notification_controller.dart';
 import '../controllers/reports_controller.dart';
 import '../utils/ticket_ui.dart';
 import '../widgets/category_picker_sheet.dart';
@@ -45,9 +46,11 @@ class MainNavigationContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Registered once here; Home and My Reports read it with Get.find.
+    // Registered once here; screens read them with Get.find.
     Get.put(ReportsController());
+    Get.put(NotificationsController());
     final homeController = Get.find<HomeController>();
+    final notifications = Get.find<NotificationsController>();
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
@@ -62,7 +65,7 @@ class MainNavigationContainer extends StatelessWidget {
         ),
         child: Obx(() {
           final index = homeController.currentIndex.value;
-          final count = homeController.notificationCount.value;
+          final count = notifications.unreadCount;
 
           return NavigationBar(
             selectedIndex: index,
@@ -247,30 +250,32 @@ class _HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final homeController = Get.find<HomeController>();
+    final notifications = Get.find<NotificationsController>();
 
     return Row(
       children: [
         const Expanded(child: AppLogoHeader()),
-        Obx(() => IconButton(
-          tooltip: 'Notifications',
-          onPressed: () => homeController.changePage(2),
-          icon: Badge(
-            isLabelVisible: homeController.notificationCount.value > 0,
-            backgroundColor: Colors.redAccent,
-            label: Text(
-              homeController.notificationCount.value > 9
-                  ? '9+'
-                  : '${homeController.notificationCount.value}',
-              style: GoogleFonts.inter(
-                  fontSize: 10, fontWeight: FontWeight.bold),
+        Obx(() {
+          final count = notifications.unreadCount;
+          return IconButton(
+            tooltip: 'Notifications',
+            onPressed: () => homeController.changePage(2),
+            icon: Badge(
+              isLabelVisible: count > 0,
+              backgroundColor: Colors.redAccent,
+              label: Text(
+                count > 9 ? '9+' : '$count',
+                style: GoogleFonts.inter(
+                    fontSize: 10, fontWeight: FontWeight.bold),
+              ),
+              child: const Icon(
+                Icons.notifications_none_rounded,
+                color: AppTheme.primaryNavy,
+                size: 26,
+              ),
             ),
-            child: const Icon(
-              Icons.notifications_none_rounded,
-              color: AppTheme.primaryNavy,
-              size: 26,
-            ),
-          ),
-        )),
+          );
+        }),
       ],
     );
   }

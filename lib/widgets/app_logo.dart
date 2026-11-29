@@ -27,10 +27,11 @@ class AppLogoHeader extends StatelessWidget {
             color: AppTheme.primaryNavy,
             borderRadius: BorderRadius.circular(iconBoxSize * 0.24),
           ),
-          child: Icon(
-            Icons.apartment_rounded,
-            color: Colors.white,
-            size: iconSize,
+          child: Image.asset(
+            'assets/icons/app_icon.png',
+            width: iconSize,
+            height: iconSize,
+            fit: BoxFit.contain,
           ),
         ),
         const SizedBox(width: 12),

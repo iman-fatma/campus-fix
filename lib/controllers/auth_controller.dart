@@ -387,6 +387,31 @@ class AuthController extends GetxController {
   }
 
   // ---------------------------------------------------------------------------
+  // UPDATE PROFILE (called from ProfileScreen edit mode)
+  // Only name, reg no and department can change. Role and email are NOT
+  // parameters here, so this method can never touch them.
+  // Errors are rethrown so the screen can show its own "Update failed" message.
+  // ---------------------------------------------------------------------------
+  Future<void> updateProfile({
+    required String fullName,
+    required String studentId,
+    required String department,
+  }) async {
+    // Reuses the same service call as completeProfile: saves to Firestore
+    // and returns the fresh UserModel.
+    final updated = await _authService.completeProfile(
+      fullName: fullName,
+      studentId: studentId,
+      department: department,
+    );
+
+    // Update local state so the Obx() in ProfileScreen rebuilds instantly.
+    rxUser.value = updated;
+    AuthService.currentUserData = updated;
+    await _saveSessionToPrefs(updated);
+  }
+
+  // ---------------------------------------------------------------------------
   // PASSWORD RESET
   // ---------------------------------------------------------------------------
 

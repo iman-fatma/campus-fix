@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -104,6 +105,18 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
       'No app or browser was available to open Google Maps.',
       snackPosition: SnackPosition.BOTTOM,
       margin: const EdgeInsets.all(16),
+    );
+  }
+
+  /// Copies "lat, lng" to the clipboard and tells the user.
+  Future<void> _copyCoordinates(String text) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    Get.snackbar(
+      'Copied',
+      'Coordinates copied to clipboard.',
+      snackPosition: SnackPosition.BOTTOM,
+      margin: const EdgeInsets.all(16),
+      duration: const Duration(seconds: 2),
     );
   }
 
@@ -213,6 +226,72 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                 fontWeight: FontWeight.w600,
                 color: AppTheme.textDark,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Shows the exact coordinates (Latitude = y, Longitude = x) with a copy
+  /// button. Only call this when `t.hasCoordinates` is true.
+  Widget _coordinatesRow(TicketModel t) {
+    final lat = t.latitude!.toStringAsFixed(6);
+    final lng = t.longitude!.toStringAsFixed(6);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(Icons.my_location_outlined,
+                size: 16, color: Colors.grey.shade600),
+          ),
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 92,
+            child: Text(
+              'Coordinates',
+              style: GoogleFonts.inter(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: Colors.grey.shade600,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Latitude (y): $lat',
+                  style: GoogleFonts.inter(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.textDark,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Longitude (x): $lng',
+                  style: GoogleFonts.inter(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.textDark,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          InkWell(
+            onTap: () => _copyCoordinates('$lat, $lng'),
+            borderRadius: BorderRadius.circular(20),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: Icon(Icons.copy_rounded,
+                  size: 18, color: Colors.grey.shade600),
             ),
           ),
         ],
@@ -550,6 +629,8 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       _infoRow(Icons.flag_outlined, 'Priority', t.priority),
                       _infoRow(
                           Icons.location_on_outlined, 'Location', t.location),
+                      // NEW: exact coordinates right below the location
+                      if (t.hasCoordinates) _coordinatesRow(t),
                       if (t.address.isNotEmpty)
                         _infoRow(Icons.map_outlined, 'Address', t.address),
                       _infoRow(Icons.calendar_today_outlined, 'Submitted',
