@@ -382,6 +382,7 @@ class AuthService {
     'DASC': 'Data Science',
     'SWEN': 'Software Engineering',
     'INFT': 'Information Technology',
+    'Huss': 'Bs English',
 
 
 
