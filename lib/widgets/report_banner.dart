@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
 /// Reusable Report Call-to-Action banner widget
 class ReportBanner extends StatelessWidget {
   final VoidCallback? onTap;
 
-  const ReportBanner({
-    super.key,
-    this.onTap,
-  });
+  const ReportBanner({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +14,11 @@ class ReportBanner extends StatelessWidget {
       borderRadius: BorderRadius.circular(18),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onTap ?? () {
-          // Default action or navigate to create report
-        },
+        onTap:
+            onTap ??
+            () {
+              // Default action or navigate to create report
+            },
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Row(
@@ -42,12 +40,15 @@ class ReportBanner extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.add_circle_outline,
-                              color: Colors.white, size: 14),
+                          const Icon(
+                            Icons.add_circle_outline,
+                            color: Colors.white,
+                            size: 14,
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             'New Request',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(
                               color: Colors.white,
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
@@ -59,7 +60,7 @@ class ReportBanner extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(
                       'Report an Issue',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -68,7 +69,7 @@ class ReportBanner extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       'Spotted a problem on campus? Send a maintenance ticket straight to facilities.',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         color: Colors.white.withAlpha(200),
                         fontSize: 13,
                         height: 1.4,
@@ -85,8 +86,11 @@ class ReportBanner extends StatelessWidget {
                   color: const Color(0xFF0A2239),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.arrow_forward_rounded,
-                    color: Colors.white, size: 22),
+                child: const Icon(
+                  Icons.arrow_forward_rounded,
+                  color: Colors.white,
+                  size: 22,
+                ),
               ),
             ],
           ),

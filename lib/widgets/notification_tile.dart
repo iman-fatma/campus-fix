@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
 /// Reusable Notification Tile used in notifications list
@@ -36,7 +35,9 @@ class NotificationTile extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isUnread ? const Color(0xFFBFDBFE) : AppTheme.borderLight,
+                color: isUnread
+                    ? const Color(0xFFBFDBFE)
+                    : AppTheme.borderLight,
               ),
             ),
             child: Row(
@@ -57,7 +58,7 @@ class NotificationTile extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: AppTheme.textDark,
@@ -66,7 +67,7 @@ class NotificationTile extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         body,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 13,
                           color: AppTheme.textMuted,
                         ),
@@ -74,7 +75,7 @@ class NotificationTile extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         time,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 11,
                           color: AppTheme.textSubtle,
                         ),

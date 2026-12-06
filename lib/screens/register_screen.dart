@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import '../controllers/auth_controller.dart';
 import '../services/auth_service.dart';
@@ -62,7 +61,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (!nameOk) {
       _authController.showErrorSnackbar(
-          'Name not available', 'Please choose a different name.');
+        'Name not available',
+        'Please choose a different name.',
+      );
       return;
     }
 
@@ -98,7 +99,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(width: 8),
                 Text(
                   c.label,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: c.passed ? FontWeight.w600 : FontWeight.w400,
                     color: color,
@@ -120,13 +121,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
         backgroundColor: AppTheme.backgroundLight,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_rounded,
-              color: AppTheme.primaryNavy),
+          icon: const Icon(
+            Icons.arrow_back_ios_rounded,
+            color: AppTheme.primaryNavy,
+          ),
           onPressed: () => Get.back(),
         ),
         title: Text(
           'Create Account',
-          style: GoogleFonts.inter(
+          style: TextStyle(
             color: AppTheme.primaryNavy,
             fontWeight: FontWeight.bold,
             fontSize: 18,
@@ -143,7 +146,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               children: [
                 Text(
                   'Join CampusFix',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.textDark,
@@ -152,10 +155,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 6),
                 Text(
                   'Register with your KFUEIT email to submit maintenance requests and track campus fixes.',
-                  style: GoogleFonts.inter(
-                    fontSize: 14,
-                    color: AppTheme.textMuted,
-                  ),
+                  style: TextStyle(fontSize: 14, color: AppTheme.textMuted),
                 ),
                 const SizedBox(height: 24),
 
@@ -174,8 +174,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     child: Text(
                       _authController.errorMessage.value,
-                      style:
-                      TextStyle(color: Colors.red.shade700, fontSize: 13),
+                      style: TextStyle(
+                        color: Colors.red.shade700,
+                        fontSize: 13,
+                      ),
                     ),
                   );
                 }),
@@ -195,7 +197,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   prefixIcon: Icons.badge_outlined,
                   validator: (val) {
                     final v = (val ?? '').trim();
-                    if (v.isEmpty) return 'Please enter your registration number';
+                    if (v.isEmpty)
+                      return 'Please enter your registration number';
                     if (!RegExp(r'^[A-Za-z]{2,6}\d{5,}$').hasMatch(v)) {
                       return 'Enter it like COSC231101093';
                     }
@@ -235,7 +238,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         setState(() => _obscurePassword = !_obscurePassword),
                     child: Text(
                       _obscurePassword ? 'Show' : 'Hide',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         color: AppTheme.primaryNavy,
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
@@ -254,19 +257,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFEFF6FF),
                     borderRadius: BorderRadius.circular(12),
-                    border:
-                    Border.all(color: const Color(0xFFDBEAFE), width: 1),
+                    border: Border.all(
+                      color: const Color(0xFFDBEAFE),
+                      width: 1,
+                    ),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.mark_email_read_outlined,
-                          size: 20, color: Color(0xFF0369A1)),
+                      const Icon(
+                        Icons.mark_email_read_outlined,
+                        size: 20,
+                        color: Color(0xFF0369A1),
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           "We'll email you a verification link. Tap it to activate your account.",
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
                             fontSize: 13,
                             height: 1.45,
                             color: AppTheme.textMuted,
@@ -278,11 +286,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                Obx(() => CustomButton(
-                  text: 'Create Account',
-                  isLoading: _authController.isLoading.value || _checkingName,
-                  onPressed: _handleRegister,
-                )),
+                Obx(
+                  () => CustomButton(
+                    text: 'Create Account',
+                    isLoading: _authController.isLoading.value || _checkingName,
+                    onPressed: _handleRegister,
+                  ),
+                ),
                 const SizedBox(height: 16),
 
                 Center(
@@ -291,7 +301,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     children: [
                       Text(
                         'Already have an account? ',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 14,
                           color: AppTheme.textMuted,
                         ),
@@ -300,7 +310,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         onTap: () => Get.back(),
                         child: Text(
                           'Log in',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
                             fontSize: 14,
                             color: AppTheme.primaryNavy,
                             fontWeight: FontWeight.bold,

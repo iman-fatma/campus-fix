@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
 /// Reusable App Logo Header for splash, login, home header etc.
@@ -37,7 +36,7 @@ class AppLogoHeader extends StatelessWidget {
         const SizedBox(width: 12),
         Text(
           'CampusFix',
-          style: GoogleFonts.inter(
+          style: TextStyle(
             fontSize: fontSize,
             fontWeight: FontWeight.bold,
             color: AppTheme.primaryNavy,

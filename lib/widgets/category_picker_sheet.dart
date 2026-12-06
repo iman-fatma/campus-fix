@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/app_theme.dart';
 import 'widgets.dart';
@@ -11,9 +10,9 @@ class CategoryPickerSheet extends StatelessWidget {
   const CategoryPickerSheet({super.key, required this.onSelected});
 
   static Future<void> show(
-      BuildContext context, {
-        required ValueChanged<String> onSelected,
-      }) {
+    BuildContext context, {
+    required ValueChanged<String> onSelected,
+  }) {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -41,7 +40,7 @@ class CategoryPickerSheet extends StatelessWidget {
           children: [
             Text(
               'What needs fixing?',
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppTheme.textDark,
@@ -50,10 +49,7 @@ class CategoryPickerSheet extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'Pick a category to start your report.',
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                color: AppTheme.textMuted,
-              ),
+              style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
             ),
             const SizedBox(height: 16),
             CategoryGrid(

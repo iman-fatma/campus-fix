@@ -379,7 +379,13 @@ class AuthService {
   // Add your uni's other codes here. Unknown codes show as the raw code.
   static const Map<String, String> _deptCodes = {
     'COSC': 'Computer Science',
-    // 'XXXX': 'Software Engineering',
+    'DASC': 'Data Science',
+    'SWEN': 'Software Engineering',
+    'INFT': 'Information Technology',
+
+
+
+
   };
 
   String _deptFromCode(String code) =>

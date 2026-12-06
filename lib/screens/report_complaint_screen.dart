@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../controllers/complaint_controller.dart';
+import '../theme/app_fonts.dart';
 
 class ReportComplaintScreen extends StatefulWidget {
   final String category;
@@ -64,9 +64,12 @@ class _ReportComplaintScreenState extends State<ReportComplaintScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Report an Issue',
-          style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+          style: TextStyle(
+            fontFamily: AppFonts.heading,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       body: SafeArea(
@@ -131,8 +134,13 @@ class _ReportComplaintScreenState extends State<ReportComplaintScreen> {
                   const SizedBox(height: 20),
 
                   // Priority
-                  Text('Priority',
-                      style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
+                  const Text(
+                    'Priority',
+                    style: TextStyle(
+                      fontFamily: AppFonts.heading,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   Obx(
                         () => Wrap(
@@ -149,8 +157,13 @@ class _ReportComplaintScreenState extends State<ReportComplaintScreen> {
                   const SizedBox(height: 20),
 
                   // Photo
-                  Text('Photo (optional)',
-                      style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
+                  const Text(
+                    'Photo (optional)',
+                    style: TextStyle(
+                      fontFamily: AppFonts.heading,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   Obx(() {
                     final File? img = c.image.value;
@@ -193,7 +206,10 @@ class _ReportComplaintScreenState extends State<ReportComplaintScreen> {
                           child: CircleAvatar(
                             backgroundColor: Colors.black54,
                             child: IconButton(
-                              icon: const Icon(Icons.close, color: Colors.white),
+                              icon: const Icon(
+                                Icons.close,
+                                color: Colors.white,
+                              ),
                               onPressed: c.removeImage,
                             ),
                           ),
@@ -204,8 +220,13 @@ class _ReportComplaintScreenState extends State<ReportComplaintScreen> {
                   const SizedBox(height: 20),
 
                   // Location
-                  Text('Location',
-                      style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
+                  const Text(
+                    'Location',
+                    style: TextStyle(
+                      fontFamily: AppFonts.heading,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   Obx(() {
                     final hasLocation = c.latitude.value != null;
@@ -222,8 +243,10 @@ class _ReportComplaintScreenState extends State<ReportComplaintScreen> {
                           if (hasLocation)
                             Row(
                               children: [
-                                const Icon(Icons.location_on,
-                                    color: Colors.green),
+                                const Icon(
+                                  Icons.location_on,
+                                  color: Colors.green,
+                                ),
                                 const SizedBox(width: 8),
                                 Expanded(child: Text(c.address.value)),
                               ],
@@ -232,19 +255,23 @@ class _ReportComplaintScreenState extends State<ReportComplaintScreen> {
                             const Text('No location attached yet'),
                           const SizedBox(height: 8),
                           OutlinedButton.icon(
-                            onPressed:
-                            c.isLocating.value ? null : c.fetchLocation,
+                            onPressed: c.isLocating.value
+                                ? null
+                                : c.fetchLocation,
                             icon: c.isLocating.value
                                 ? const SizedBox(
                               width: 16,
                               height: 16,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2),
+                                strokeWidth: 2,
+                              ),
                             )
                                 : const Icon(Icons.my_location),
-                            label: Text(hasLocation
-                                ? 'Update location'
-                                : 'Get current location'),
+                            label: Text(
+                              hasLocation
+                                  ? 'Update location'
+                                  : 'Get current location',
+                            ),
                           ),
                         ],
                       ),
@@ -273,8 +300,10 @@ class _ReportComplaintScreenState extends State<ReportComplaintScreen> {
                           c.isSubmitting.value
                               ? 'Submitting...'
                               : 'Submit Complaint',
-                          style: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w600),
+                          style: const TextStyle(
+                            fontFamily: AppFonts.heading,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),

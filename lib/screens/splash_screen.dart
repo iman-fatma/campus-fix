@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/widgets.dart';
+import 'complete_profile_screen.dart';
 import 'login_screen.dart';
 import 'home_screen.dart';
 
@@ -24,16 +24,20 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _navigateToNextScreen() async {
     final authController = Get.find<AuthController>();
 
-    while (!authController.isInitialized.value) {
-      await Future.delayed(const Duration(milliseconds: 1000));
+    // React the moment auth is ready instead of polling every second.
+    if (!authController.isInitialized.value) {
+      await authController.isInitialized.stream.firstWhere((ready) => ready);
     }
 
+    // Keep the branding moment.
     await Future.delayed(const Duration(milliseconds: 1200));
 
-    if (authController.isLoggedIn.value || authController.currentUser != null) {
-      Get.offAll(() => const MainNavigationContainer());
-    } else {
+    if (!authController.isLoggedIn.value) {
       Get.offAll(() => const LoginScreen());
+    } else if (authController.needsProfile) {
+      Get.offAll(() => const CompleteProfileScreen());
+    } else {
+      Get.offAll(() => const MainNavigationContainer());
     }
   }
 
@@ -60,7 +64,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   Text(
                     'Report campus issues. Track progress.\nHelp improve your university.',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 15,
                       height: 1.45,
                       color: AppTheme.textMuted,
@@ -80,14 +84,16 @@ class _SplashScreenState extends State<SplashScreen> {
                     width: 34,
                     height: 34,
                     child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(AppTheme.accentTeal),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        AppTheme.accentTeal,
+                      ),
                       strokeWidth: 3.2,
                     ),
                   ),
                   const SizedBox(height: 20),
                   Text(
                     'Preparing your campus workspace',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppTheme.textMedium,
@@ -97,10 +103,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   Text(
                     'Khwaja Fareed University of Engineering and Technology',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      color: AppTheme.textSubtle,
-                    ),
+                    style: TextStyle(fontSize: 13, color: AppTheme.textSubtle),
                   ),
                 ],
               ),

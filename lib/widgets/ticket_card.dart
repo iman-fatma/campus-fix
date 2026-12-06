@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
 /// Reusable Ticket Card used in ticket lists / My Reports screen
@@ -47,21 +46,24 @@ class TicketCard extends StatelessWidget {
                   children: [
                     Text(
                       id,
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: AppTheme.textMuted,
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: statusBg,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
                         status,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                           color: statusColor,
@@ -73,7 +75,7 @@ class TicketCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   title,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.textDark,
@@ -82,10 +84,7 @@ class TicketCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   date,
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    color: AppTheme.textSubtle,
-                  ),
+                  style: TextStyle(fontSize: 12, color: AppTheme.textSubtle),
                 ),
               ],
             ),

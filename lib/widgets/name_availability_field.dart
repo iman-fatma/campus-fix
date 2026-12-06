@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../services/auth_service.dart';
 import '../utils/validators.dart';
 import 'widgets.dart';
@@ -75,7 +74,7 @@ class NameAvailabilityFieldState extends State<NameAvailabilityField> {
     _setStatus(NameStatus.checking);
     _debounce = Timer(
       immediate ? Duration.zero : const Duration(milliseconds: 500),
-          () => _runCheck(name),
+      () => _runCheck(name),
     );
   }
 
@@ -163,7 +162,7 @@ class NameAvailabilityFieldState extends State<NameAvailabilityField> {
       padding: const EdgeInsets.only(top: 6, left: 4),
       child: Text(
         text,
-        style: GoogleFonts.inter(
+        style: TextStyle(
           fontSize: 12.5,
           fontWeight: FontWeight.w500,
           color: color,

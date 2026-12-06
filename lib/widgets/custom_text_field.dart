@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
 /// Reusable Form Text Field component with field label, icons, and validation.
@@ -37,7 +36,7 @@ class CustomTextField extends StatelessWidget {
         if (label != null) ...[
           Text(
             label!,
-            style: GoogleFonts.inter(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppTheme.textMedium,
@@ -51,7 +50,7 @@ class CustomTextField extends StatelessWidget {
           keyboardType: keyboardType,
           maxLines: maxLines,
           onChanged: onChanged,
-          style: GoogleFonts.inter(
+          style: TextStyle(
             fontSize: 15,
             color: AppTheme.textDark,
             fontWeight: FontWeight.w500,

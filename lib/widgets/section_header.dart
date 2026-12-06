@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
 /// Reusable Section Header with title, trailing label/action, and optional live badge
@@ -25,7 +24,7 @@ class SectionHeader extends StatelessWidget {
       children: [
         Text(
           title,
-          style: GoogleFonts.inter(
+          style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
             color: AppTheme.textDark,
@@ -41,7 +40,7 @@ class SectionHeader extends StatelessWidget {
             ),
             child: Text(
               'Live',
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
                 color: AppTheme.primaryNavy,
@@ -58,10 +57,14 @@ class SectionHeader extends StatelessWidget {
               textAlign: TextAlign.end,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 13,
-                color: trailingIsAction ? AppTheme.primaryNavy : AppTheme.textMuted,
-                fontWeight: trailingIsAction ? FontWeight.w600 : FontWeight.normal,
+                color: trailingIsAction
+                    ? AppTheme.primaryNavy
+                    : AppTheme.textMuted,
+                fontWeight: trailingIsAction
+                    ? FontWeight.w600
+                    : FontWeight.normal,
               ),
             ),
           ),

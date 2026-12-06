@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
 /// Reusable Primary Elevated Button with optional loading state and icon
@@ -34,7 +33,8 @@ class CustomButton extends StatelessWidget {
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor ?? AppTheme.primaryNavy,
-          disabledBackgroundColor: (backgroundColor ?? AppTheme.primaryNavy).withAlpha(150),
+          disabledBackgroundColor: (backgroundColor ?? AppTheme.primaryNavy)
+              .withAlpha(150),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),
           ),
@@ -58,7 +58,7 @@ class CustomButton extends StatelessWidget {
                   ],
                   Text(
                     text,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: textColor,
@@ -112,7 +112,7 @@ class CustomOutlinedButton extends StatelessWidget {
             ],
             Text(
               text,
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
                 color: color,

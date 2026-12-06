@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import '../controllers/auth_controller.dart';
 import '../services/auth_service.dart';
@@ -79,13 +78,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         backgroundColor: AppTheme.backgroundLight,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_rounded,
-              color: AppTheme.primaryNavy),
+          icon: const Icon(
+            Icons.arrow_back_ios_rounded,
+            color: AppTheme.primaryNavy,
+          ),
           onPressed: () => Get.back(),
         ),
         title: Text(
           'Reset Password',
-          style: GoogleFonts.inter(
+          style: TextStyle(
             color: AppTheme.primaryNavy,
             fontWeight: FontWeight.bold,
             fontSize: 18,
@@ -129,7 +130,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           const SizedBox(height: 24),
           Text(
             'Forgot your password?',
-            style: GoogleFonts.inter(
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: AppTheme.textDark,
@@ -139,7 +140,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           const SizedBox(height: 8),
           Text(
             "Enter your university email and we'll send you a link to choose a new password.",
-            style: GoogleFonts.inter(
+            style: TextStyle(
               fontSize: 14,
               height: 1.4,
               color: AppTheme.textMuted,
@@ -174,7 +175,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               onPressed: () => Get.back(),
               child: Text(
                 'Back to login',
-                style: GoogleFonts.inter(
+                style: TextStyle(
                   color: AppTheme.primaryNavy,
                   fontWeight: FontWeight.w600,
                 ),
@@ -215,7 +216,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         Center(
           child: Text(
             'Check your inbox',
-            style: GoogleFonts.inter(
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: AppTheme.textDark,
@@ -228,7 +229,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           child: Text(
             "If an account exists for",
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(fontSize: 14, color: AppTheme.textMuted),
+            style: TextStyle(fontSize: 14, color: AppTheme.textMuted),
           ),
         ),
         const SizedBox(height: 4),
@@ -236,7 +237,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           child: Text(
             email,
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: AppTheme.primaryNavy,
@@ -248,7 +249,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           child: Text(
             "you'll receive a reset link shortly.",
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(fontSize: 14, color: AppTheme.textMuted),
+            style: TextStyle(fontSize: 14, color: AppTheme.textMuted),
           ),
         ),
         const SizedBox(height: 24),
@@ -262,10 +263,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           child: Text(
             '1. Open the email and tap the reset link\n'
-                '2. Choose a new password\n'
-                '3. Come back here and log in\n\n'
-                "Can't find it? Check your spam or junk folder.",
-            style: GoogleFonts.inter(
+            '2. Choose a new password\n'
+            '3. Come back here and log in\n\n'
+            "Can't find it? Check your spam or junk folder.",
+            style: TextStyle(
               fontSize: 13,
               height: 1.6,
               color: AppTheme.textMuted,
@@ -284,10 +285,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             onPressed: (_cooldown > 0 || _sending) ? null : _send,
             child: Text(
               _cooldown > 0 ? 'Resend email in ${_cooldown}s' : 'Resend email',
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontWeight: FontWeight.w600,
-                color:
-                _cooldown > 0 ? AppTheme.textMuted : AppTheme.primaryNavy,
+                color: _cooldown > 0
+                    ? AppTheme.textMuted
+                    : AppTheme.primaryNavy,
               ),
             ),
           ),
@@ -297,7 +299,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             onPressed: () => setState(() => _sent = false),
             child: Text(
               'Use a different email',
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 color: AppTheme.textMuted,
                 fontWeight: FontWeight.w600,
               ),

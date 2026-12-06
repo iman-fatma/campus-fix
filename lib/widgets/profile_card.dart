@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import '../models/user_model.dart';
 import '../controllers/auth_controller.dart';
@@ -39,17 +38,14 @@ class ProfileCard extends StatelessWidget {
                 children: [
                   Text(
                     _greeting(),
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      color: AppTheme.textMuted,
-                    ),
+                    style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     user.fullName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppTheme.textDark,
@@ -72,7 +68,7 @@ class ProfileCard extends StatelessWidget {
                           'Dept ID: ${user.displayDeptId}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                             color: AppTheme.textMuted,
@@ -95,7 +91,7 @@ class ProfileCard extends StatelessWidget {
               alignment: Alignment.center,
               child: Text(
                 user.initials,
-                style: GoogleFonts.inter(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: const Color(0xFF0369A1),

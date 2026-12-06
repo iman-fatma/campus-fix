@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../theme/app_theme.dart';
 import '../controllers/auth_controller.dart';
@@ -85,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 Text(
                   'Welcome back',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.textDark,
@@ -95,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 8),
                 Text(
                   'Sign in with your KFUEIT account to manage campus reports.',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: 14,
                     height: 1.4,
                     color: AppTheme.textMuted,
@@ -118,7 +117,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     child: Text(
                       _authController.errorMessage.value,
-                      style: TextStyle(color: Colors.red.shade700, fontSize: 13),
+                      style: TextStyle(
+                        color: Colors.red.shade700,
+                        fontSize: 13,
+                      ),
                     ),
                   );
                 }),
@@ -152,7 +154,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         setState(() => _obscurePassword = !_obscurePassword),
                     child: Text(
                       _obscurePassword ? 'Show' : 'Hide',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         color: AppTheme.primaryNavy,
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
@@ -186,7 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(width: 8),
                     Text(
                       'Remember me',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         fontSize: 14,
                         color: AppTheme.textMedium,
                         fontWeight: FontWeight.w500,
@@ -197,7 +199,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       onTap: _openForgotPassword,
                       child: Text(
                         'Forgot password?',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 14,
                           color: AppTheme.primaryNavy,
                           fontWeight: FontWeight.w600,
@@ -208,11 +210,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                Obx(() => CustomButton(
-                  text: 'Log in',
-                  isLoading: _authController.isLoading.value,
-                  onPressed: _handleLogin,
-                )),
+                Obx(
+                  () => CustomButton(
+                    text: 'Log in',
+                    isLoading: _authController.isLoading.value,
+                    onPressed: _handleLogin,
+                  ),
+                ),
                 const SizedBox(height: 20),
 
                 // Divider
@@ -223,7 +227,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
                         'or',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 13,
                           color: AppTheme.textMuted,
                         ),
@@ -234,10 +238,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                Obx(() => GoogleSignInButton(
-                  isLoading: _authController.isLoading.value,
-                  onPressed: _authController.signInWithGoogle,
-                )),
+                Obx(
+                  () => GoogleSignInButton(
+                    isLoading: _authController.isLoading.value,
+                    onPressed: _authController.signInWithGoogle,
+                  ),
+                ),
                 const SizedBox(height: 24),
 
                 Center(
@@ -246,7 +252,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Text(
                         'New to CampusFix? ',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 14,
                           color: AppTheme.textMuted,
                         ),
@@ -255,7 +261,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         onTap: () => Get.to(() => const RegisterScreen()),
                         child: Text(
                           'Create an account',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
                             fontSize: 14,
                             color: AppTheme.primaryNavy,
                             fontWeight: FontWeight.bold,
@@ -273,11 +279,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFEFF6FF),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFDBEAFE), width: 1),
+                    border: Border.all(
+                      color: const Color(0xFFDBEAFE),
+                      width: 1,
+                    ),
                   ),
                   child: Text(
                     'Use your official university email. CampusFix never shares your student credentials with maintenance teams.',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 13,
                       height: 1.45,
                       color: AppTheme.textMuted,

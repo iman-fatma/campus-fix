@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import '../controllers/auth_controller.dart';
 import '../utils/validators.dart';
@@ -68,7 +67,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
     if (!nameOk) {
       _auth.showErrorSnackbar(
-          'Name not available', 'Please choose a different name.');
+        'Name not available',
+        'Please choose a different name.',
+      );
       return;
     }
 
@@ -87,8 +88,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         backgroundColor: AppTheme.backgroundLight,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24.0,
+              vertical: 20.0,
+            ),
             child: Form(
               key: _formKey,
               child: Column(
@@ -99,7 +102,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   const SizedBox(height: 32),
                   Text(
                     'Complete your profile',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
                       color: AppTheme.textDark,
@@ -109,7 +112,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   const SizedBox(height: 8),
                   Text(
                     'Tell us a bit about you so maintenance teams know who reported an issue.',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 14,
                       height: 1.4,
                       color: AppTheme.textMuted,
@@ -134,7 +137,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   const SizedBox(height: 20),
                   Text(
                     'Department',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppTheme.textDark,
@@ -163,21 +166,23 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         .toList(),
                     onChanged: (v) => setState(() => _department = v),
                     validator: (v) =>
-                    v == null ? 'Please select your department' : null,
+                        v == null ? 'Please select your department' : null,
                   ),
                   const SizedBox(height: 32),
-                  Obx(() => CustomButton(
-                    text: 'Continue',
-                    isLoading: _auth.isLoading.value || _checkingName,
-                    onPressed: _save,
-                  )),
+                  Obx(
+                    () => CustomButton(
+                      text: 'Continue',
+                      isLoading: _auth.isLoading.value || _checkingName,
+                      onPressed: _save,
+                    ),
+                  ),
                   const SizedBox(height: 16),
                   Center(
                     child: TextButton(
                       onPressed: _auth.logout,
                       child: Text(
                         'Sign out',
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           color: AppTheme.textMuted,
                           fontWeight: FontWeight.w600,
                         ),

@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/ticket_model.dart';
@@ -43,41 +42,51 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
     switch (_normalize(status)) {
       case 'in progress':
         return (
-        label: 'In Progress',
-        bg: AppTheme.inProgressBg,
-        text: AppTheme.inProgressText,
+          label: 'In Progress',
+          bg: AppTheme.inProgressBg,
+          text: AppTheme.inProgressText,
         );
       case 'assigned':
         return (
-        label: 'Assigned',
-        bg: AppTheme.assignedBg,
-        text: AppTheme.assignedText,
+          label: 'Assigned',
+          bg: AppTheme.assignedBg,
+          text: AppTheme.assignedText,
         );
       case 'resolved':
         return (
-        label: 'Resolved',
-        bg: AppTheme.resolvedBg,
-        text: AppTheme.resolvedText,
+          label: 'Resolved',
+          bg: AppTheme.resolvedBg,
+          text: AppTheme.resolvedText,
         );
       case 'rejected':
         return (
-        label: 'Rejected',
-        bg: const Color(0xFFFEE2E2),
-        text: const Color(0xFF991B1B),
+          label: 'Rejected',
+          bg: const Color(0xFFFEE2E2),
+          text: const Color(0xFF991B1B),
         );
       default: // 'open', 'pending' or anything unexpected
         return (
-        label: 'Open',
-        bg: const Color(0xFFFEF3C7),
-        text: const Color(0xFF92400E),
+          label: 'Open',
+          bg: const Color(0xFFFEF3C7),
+          text: const Color(0xFF92400E),
         );
     }
   }
 
   String _formatDateTime(DateTime d) {
     const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
     ];
     final hour12 = d.hour % 12 == 0 ? 12 : d.hour % 12;
     final minute = d.minute.toString().padLeft(2, '0');
@@ -139,7 +148,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       url,
                       fit: BoxFit.contain,
                       loadingBuilder: (context, child, progress) =>
-                      progress == null
+                          progress == null
                           ? child
                           : const CircularProgressIndicator(strokeWidth: 2),
                       errorBuilder: (_, __, ___) => const Icon(
@@ -187,7 +196,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Text(
         text,
-        style: GoogleFonts.inter(
+        style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.bold,
           color: AppTheme.textDark,
@@ -211,7 +220,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
             width: 92,
             child: Text(
               label,
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 color: Colors.grey.shade600,
@@ -221,7 +230,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
           Expanded(
             child: Text(
               value.isEmpty ? 'N/A' : value,
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: AppTheme.textDark,
@@ -246,15 +255,18 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 2),
-            child: Icon(Icons.my_location_outlined,
-                size: 16, color: Colors.grey.shade600),
+            child: Icon(
+              Icons.my_location_outlined,
+              size: 16,
+              color: Colors.grey.shade600,
+            ),
           ),
           const SizedBox(width: 8),
           SizedBox(
             width: 92,
             child: Text(
               'Coordinates',
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 color: Colors.grey.shade600,
@@ -267,7 +279,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
               children: [
                 Text(
                   'Latitude (y): $lat',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: AppTheme.textDark,
@@ -276,7 +288,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                 const SizedBox(height: 2),
                 Text(
                   'Longitude (x): $lng',
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: AppTheme.textDark,
@@ -290,8 +302,11 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
             borderRadius: BorderRadius.circular(20),
             child: Padding(
               padding: const EdgeInsets.all(4),
-              child: Icon(Icons.copy_rounded,
-                  size: 18, color: Colors.grey.shade600),
+              child: Icon(
+                Icons.copy_rounded,
+                size: 18,
+                color: Colors.grey.shade600,
+              ),
             ),
           ),
         ],
@@ -330,7 +345,10 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: reached ? done : Colors.white,
-                      border: Border.all(color: reached ? done : todo, width: 2),
+                      border: Border.all(
+                        color: reached ? done : todo,
+                        width: 2,
+                      ),
                     ),
                     child: reached
                         ? const Icon(Icons.check, size: 14, color: Colors.white)
@@ -343,7 +361,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
               Text(
                 _stepLabels[i],
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
+                style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: i == current ? FontWeight.bold : FontWeight.w500,
                   color: reached ? AppTheme.textDark : Colors.grey.shade500,
@@ -371,23 +389,25 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
             loadingBuilder: (context, child, progress) => progress == null
                 ? child
                 : Container(
-              color: AppTheme.backgroundLight,
-              child: const Center(
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
+                    color: AppTheme.backgroundLight,
+                    child: const Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
             errorBuilder: (_, __, ___) => Container(
               color: AppTheme.backgroundLight,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.broken_image_outlined,
-                      color: Colors.grey.shade600, size: 32),
+                  Icon(
+                    Icons.broken_image_outlined,
+                    color: Colors.grey.shade600,
+                    size: 32,
+                  ),
                   const SizedBox(height: 6),
                   Text(
                     'Could not load photo',
-                    style: GoogleFonts.inter(
-                        fontSize: 12, color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -405,7 +425,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
       iconTheme: const IconThemeData(color: AppTheme.primaryNavy),
       title: Text(
         'Report Details',
-        style: GoogleFonts.inter(
+        style: TextStyle(
           color: AppTheme.primaryNavy,
           fontWeight: FontWeight.bold,
           fontSize: 20,
@@ -432,7 +452,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                 child: Text(
                   'This report is no longer available.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(fontSize: 14),
+                  style: TextStyle(fontSize: 14),
                 ),
               ),
             ),
@@ -467,15 +487,18 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 4),
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
-                              color:
-                              AppTheme.primaryNavy.withValues(alpha: 0.08),
+                              color: AppTheme.primaryNavy.withValues(
+                                alpha: 0.08,
+                              ),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               t.ticketNumber,
-                              style: GoogleFonts.inter(
+                              style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
                                 color: AppTheme.primaryNavy,
@@ -484,14 +507,16 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 4),
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: style.bg,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
                               style.label,
-                              style: GoogleFonts.inter(
+                              style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: style.text,
@@ -503,7 +528,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       const SizedBox(height: 12),
                       Text(
                         t.title,
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: AppTheme.textDark,
@@ -529,13 +554,15 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.cancel_outlined,
-                                  color: Color(0xFF991B1B)),
+                              const Icon(
+                                Icons.cancel_outlined,
+                                color: Color(0xFF991B1B),
+                              ),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   'This report was rejected by the admin team.',
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: const Color(0xFF991B1B),
@@ -559,8 +586,11 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       children: [
                         _sectionTitle('Update from the admin team'),
                         if (t.assignedTo.isNotEmpty)
-                          _infoRow(Icons.engineering_outlined, 'Assigned to',
-                              t.assignedTo),
+                          _infoRow(
+                            Icons.engineering_outlined,
+                            'Assigned to',
+                            t.assignedTo,
+                          ),
                         if (t.remarks.isNotEmpty)
                           Padding(
                             padding: const EdgeInsets.only(top: 6),
@@ -574,7 +604,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                               ),
                               child: Text(
                                 t.remarks,
-                                style: GoogleFonts.inter(
+                                style: TextStyle(
                                   fontSize: 13,
                                   color: AppTheme.textDark,
                                 ),
@@ -594,7 +624,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       if (t.description.isNotEmpty)
                         Text(
                           t.description,
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
                             fontSize: 14,
                             height: 1.4,
                             color: AppTheme.textDark,
@@ -608,7 +638,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                           alignment: Alignment.centerRight,
                           child: Text(
                             'Tap photo to enlarge',
-                            style: GoogleFonts.inter(
+                            style: TextStyle(
                               fontSize: 11,
                               color: Colors.grey.shade500,
                             ),
@@ -628,16 +658,25 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       _infoRow(Icons.category_outlined, 'Category', t.category),
                       _infoRow(Icons.flag_outlined, 'Priority', t.priority),
                       _infoRow(
-                          Icons.location_on_outlined, 'Location', t.location),
+                        Icons.location_on_outlined,
+                        'Location',
+                        t.location,
+                      ),
                       // NEW: exact coordinates right below the location
                       if (t.hasCoordinates) _coordinatesRow(t),
                       if (t.address.isNotEmpty)
                         _infoRow(Icons.map_outlined, 'Address', t.address),
-                      _infoRow(Icons.calendar_today_outlined, 'Submitted',
-                          _formatDateTime(t.createdAt)),
+                      _infoRow(
+                        Icons.calendar_today_outlined,
+                        'Submitted',
+                        _formatDateTime(t.createdAt),
+                      ),
                       if (t.updatedAt != null)
-                        _infoRow(Icons.update, 'Last update',
-                            _formatDateTime(t.updatedAt!)),
+                        _infoRow(
+                          Icons.update,
+                          'Last update',
+                          _formatDateTime(t.updatedAt!),
+                        ),
                       if (t.hasCoordinates) ...[
                         const SizedBox(height: 10),
                         SizedBox(
@@ -647,8 +686,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                             icon: const Icon(Icons.map_outlined, size: 18),
                             label: Text(
                               'View on Google Maps',
-                              style:
-                              GoogleFonts.inter(fontWeight: FontWeight.w600),
+                              style: TextStyle(fontWeight: FontWeight.w600),
                             ),
                           ),
                         ),

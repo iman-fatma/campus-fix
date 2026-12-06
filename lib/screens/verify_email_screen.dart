@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/widgets.dart';
@@ -73,8 +72,10 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
         backgroundColor: AppTheme.backgroundLight,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24.0,
+              vertical: 20.0,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -100,7 +101,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                 Center(
                   child: Text(
                     'Check your inbox',
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
                       color: AppTheme.textDark,
@@ -113,10 +114,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                   child: Text(
                     'We sent a verification link to',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      color: AppTheme.textMuted,
-                    ),
+                    style: TextStyle(fontSize: 14, color: AppTheme.textMuted),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -124,7 +122,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                   child: Text(
                     email,
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.primaryNavy,
@@ -138,15 +136,17 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFEFF6FF),
                     borderRadius: BorderRadius.circular(12),
-                    border:
-                    Border.all(color: const Color(0xFFDBEAFE), width: 1),
+                    border: Border.all(
+                      color: const Color(0xFFDBEAFE),
+                      width: 1,
+                    ),
                   ),
                   child: Text(
                     '1. Open the email from Firebase\n'
-                        '2. Tap the verification link\n'
-                        '3. Come back here. The app continues automatically.\n\n'
-                        "Can't find it? Check your spam or junk folder.",
-                    style: GoogleFonts.inter(
+                    '2. Tap the verification link\n'
+                    '3. Come back here. The app continues automatically.\n\n'
+                    "Can't find it? Check your spam or junk folder.",
+                    style: TextStyle(
                       fontSize: 13,
                       height: 1.6,
                       color: AppTheme.textMuted,
@@ -167,7 +167,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       _cooldown > 0
                           ? 'Resend email in ${_cooldown}s'
                           : 'Resend verification email',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         fontWeight: FontWeight.w600,
                         color: _cooldown > 0
                             ? AppTheme.textMuted
@@ -181,7 +181,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     onPressed: _auth.cancelVerification,
                     child: Text(
                       'Back to login',
-                      style: GoogleFonts.inter(
+                      style: TextStyle(
                         color: AppTheme.textMuted,
                         fontWeight: FontWeight.w600,
                       ),
