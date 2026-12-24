@@ -2,15 +2,15 @@ import 'package:campus_fix/screens/report_detail%20_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import '../controllers/notice_controller.dart';
 import '../theme/app_theme.dart';
 import '../controllers/home_controller.dart';
 import 'package:campus_fix/controllers/notification_controller.dart';
-import '../controllers/broadcast_controller.dart';
 import '../controllers/reports_controller.dart';
-import '../models/broadcast_model.dart';
 import '../utils/ticket_ui.dart';
 import '../widgets/category_picker_sheet.dart';
 import '../widgets/fade_slide_in.dart';
+import '../widgets/latest_notice_card.dart';
 import '../widgets/widgets.dart';
 import 'my_reports_screen.dart';
 import 'notifications_screen.dart';
@@ -111,92 +111,6 @@ String _semesterLabel() {
   final now = DateTime.now();
   final term = now.month >= 8 ? 'Fall' : (now.month >= 6 ? 'Summer' : 'Spring');
   return '$term Semester ${now.year}';
-}
-
-/// Full-text view of an admin broadcast.
-void _showBroadcastSheet(BuildContext context, BroadcastModel b) {
-  showModalBottomSheet(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.white,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-    ),
-    builder: (_) => SafeArea(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * 0.75,
-        ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppTheme.borderLight,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  const Icon(
-                    Icons.campaign_rounded,
-                    color: Color(0xFFB45309),
-                    size: 20,
-                  ),
-                  const SizedBox(width: 8),
-                  const Expanded(
-                    child: Text(
-                      'ANNOUNCEMENT',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
-                        color: Color(0xFFB45309),
-                      ),
-                    ),
-                  ),
-                  Text(
-                    timeAgo(b.createdAt),
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppTheme.textMuted,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Text(
-                b.title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: AppTheme.textDark,
-                  height: 1.3,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                b.body,
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppTheme.textMuted,
-                  height: 1.5,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 /// Explains what CampusFix is for. Opens when the logo is tapped.
@@ -377,7 +291,9 @@ class MainNavigationContainer extends StatelessWidget {
     // Registered once here; screens read them with Get.find.
     Get.put(ReportsController());
     Get.put(NotificationsController());
-    Get.put(BroadcastController());
+    if (!Get.isRegistered<NoticesController>()) {
+      Get.put(NoticesController(), permanent: true);
+    }
     final homeController = Get.find<HomeController>();
     final notifications = Get.find<NotificationsController>();
 
@@ -772,9 +688,10 @@ class HomeScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: _Space.xl),
 
+                      // Newest admin broadcast for this student
                       FadeSlideIn(
                         delay: _stagger(6),
-                        child: const _LatestNotice(),
+                        child: const LatestNoticeCard(),
                       ),
                     ],
                   ),
@@ -1303,35 +1220,6 @@ class _ActivitySkeletonState extends State<_ActivitySkeleton>
         ],
       ),
     );
-  }
-}
-
-/// Bottom card: newest admin broadcast meant for this student
-/// (sent to "all" or to their department).
-class _LatestNotice extends StatelessWidget {
-  const _LatestNotice();
-
-  @override
-  Widget build(BuildContext context) {
-    final broadcasts = Get.find<BroadcastController>();
-
-    return Obx(() {
-      final latest = broadcasts.latest;
-
-      if (latest == null) {
-        return const MaintenanceNotice.empty();
-      }
-
-      return MaintenanceNotice(
-        title: latest.title,
-        message: latest.body,
-        timeAgo: timeAgo(latest.createdAt),
-        onTap: () {
-          HapticFeedback.selectionClick();
-          _showBroadcastSheet(context, latest);
-        },
-      );
-    });
   }
 }
 

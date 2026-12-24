@@ -1,15 +1,40 @@
 import 'package:campus_fix/screens/report_detail%20_screen.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'package:campus_fix/controllers/notification_controller.dart';
+import '../controllers/notice_controller.dart';
 import '../controllers/reports_controller.dart';
 import '../models/notification_model.dart';
 import '../theme/app_theme.dart';
 import '../utils/ticket_ui.dart';
 import '../widgets/fade_slide_in.dart';
+import '../widgets/notice_sheet.dart';
 import '../widgets/widgets.dart';
+
+/// One row of the combined list: a complaint alert or a broadcast notice.
+class _Entry {
+  final NotificationModel? complaint;
+  final NoticeItem? notice;
+  final DateTime time;
+
+  _Entry.fromComplaint(NotificationModel n, this.time)
+      : complaint = n,
+        notice = null;
+
+  _Entry.fromNotice(NoticeItem n, this.time)
+      : notice = n,
+        complaint = null;
+}
+
+DateTime _toDate(dynamic v) {
+  if (v == null) return DateTime.now();
+  if (v is DateTime) return v;
+  if (v is Timestamp) return v.toDate();
+  return DateTime.fromMillisecondsSinceEpoch(0);
+}
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -30,6 +55,7 @@ class NotificationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<NotificationsController>();
+    final noticesCtrl = Get.find<NoticesController>();
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
@@ -74,12 +100,23 @@ class NotificationsScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: Obx(() {
-          final items = controller.notifications;
+          final complaintItems = controller.notifications;
+          final noticeItems = noticesCtrl.notices;
+
+          // Complaint alerts and broadcast notices, newest first
+          final entries = <_Entry>[
+            for (final n in complaintItems)
+              _Entry.fromComplaint(n, _toDate(n.createdAt)),
+            for (final x in noticeItems)
+              _Entry.fromNotice(x, x.createdAt ?? DateTime.now()),
+          ]..sort((a, b) => b.time.compareTo(a.time));
+
           final Widget body;
 
-          if (controller.isLoading.value && items.isEmpty) {
+          if ((controller.isLoading.value || noticesCtrl.isLoading.value) &&
+              entries.isEmpty) {
             body = const _SkeletonList(key: ValueKey('loading'));
-          } else if (items.isEmpty) {
+          } else if (entries.isEmpty) {
             body = const _EmptyNotifications(key: ValueKey('empty'));
           } else {
             body = ListView.builder(
@@ -87,17 +124,39 @@ class NotificationsScreen extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.all(20),
               // +1 because index 0 is the summary banner
-              itemCount: items.length + 1,
+              itemCount: entries.length + 1,
               itemBuilder: (context, i) {
                 if (i == 0) {
                   return FadeSlideIn(
                     child: _UnreadBanner(unread: controller.unreadCount),
                   );
                 }
-                final n = items[i - 1];
+                final e = entries[i - 1];
+                // Cap the delay so item 40 doesn't wait 2 seconds
+                final delay = Duration(milliseconds: 50 * i.clamp(0, 8));
+
+                // Broadcast notice
+                if (e.notice != null) {
+                  final notice = e.notice!;
+                  return FadeSlideIn(
+                    delay: delay,
+                    child: PressableScale(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        showNoticeSheet(notice);
+                      },
+                      child: _NoticeTile(
+                        notice: notice,
+                        time: timeAgo(notice.createdAt ?? DateTime.now()),
+                      ),
+                    ),
+                  );
+                }
+
+                // Complaint alert (unchanged)
+                final n = e.complaint!;
                 return FadeSlideIn(
-                  // Cap the delay so item 40 doesn't wait 2 seconds
-                  delay: Duration(milliseconds: 50 * i.clamp(0, 8)),
+                  delay: delay,
                   child: PressableScale(
                     onTap: () {
                       HapticFeedback.selectionClick();
@@ -121,6 +180,92 @@ class NotificationsScreen extends StatelessWidget {
             child: body,
           );
         }),
+      ),
+    );
+  }
+}
+
+// ---------- BROADCAST NOTICE TILE ----------
+class _NoticeTile extends StatelessWidget {
+  final NoticeItem notice;
+  final String time;
+  const _NoticeTile({required this.notice, required this.time});
+
+  @override
+  Widget build(BuildContext context) {
+    const accent = Color(0xFFB45309);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFFDE68A)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFEF3C7),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.campaign_rounded, color: accent, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'CAMPUS NOTICE',
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.8,
+                          color: accent,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      time,
+                      style: TextStyle(fontSize: 11, color: AppTheme.textMuted),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  notice.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    height: 1.3,
+                    color: AppTheme.textDark,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  notice.body,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.4,
+                    color: AppTheme.textMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -254,7 +399,7 @@ class _EmptyNotificationsState extends State<_EmptyNotifications>
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    "We'll let you know when the status of\none of your reports changes.",
+                    "We'll let you know about campus notices and\nwhen one of your reports changes.",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,

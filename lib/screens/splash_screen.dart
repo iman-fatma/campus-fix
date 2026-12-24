@@ -101,7 +101,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Khwaja Fareed University of Engineering and Technology',
+                    '     Khwaja Fareed University of Engineering                               and Technology',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 13, color: AppTheme.textSubtle),
                   ),

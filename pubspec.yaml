@@ -49,11 +49,29 @@ dependencies:
   path_provider: ^2.1.6
   firebase_messaging: ^16.7.1
   flutter_local_notifications: ^23.0.4
+  cached_network_image: ^3.4.1
+  flutter_cache_manager: ^3.4.1
 
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/app_icon.png"
+  remove_alpha_ios: true
+
+  # Android adaptive icon (Android 8+)
+  adaptive_icon_background: "#1B2A6B"   # your logo's navy
+  adaptive_icon_foreground: "assets/icons/app_icon.png"
+  adaptive_icon_foreground_inset: 24
+
+  # Optional: only if you also run the app on web
+  web:
+    generate: true
+    image_path: "assets/icons/app_icon.png"
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.3
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

@@ -5,6 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
+import 'controllers/notice_controller.dart';
 import 'theme/app_theme.dart';
 import 'screens/splash_screen.dart';
 import 'controllers/auth_controller.dart';
@@ -44,6 +45,7 @@ void main() async {
   // Inject GetX Controllers
   Get.put(AuthController(), permanent: true);
   Get.put(HomeController(), permanent: true);
+  Get.put(NoticesController(), permanent: true);
 
   runApp(const CampusFixApp());
 }

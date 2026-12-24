@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/ticket_model.dart';
+import '../services/image_cache_service.dart';
 import '../theme/app_theme.dart';
 
 class ReportDetailScreen extends StatefulWidget {
@@ -42,33 +44,33 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
     switch (_normalize(status)) {
       case 'in progress':
         return (
-          label: 'In Progress',
-          bg: AppTheme.inProgressBg,
-          text: AppTheme.inProgressText,
+        label: 'In Progress',
+        bg: AppTheme.inProgressBg,
+        text: AppTheme.inProgressText,
         );
       case 'assigned':
         return (
-          label: 'Assigned',
-          bg: AppTheme.assignedBg,
-          text: AppTheme.assignedText,
+        label: 'Assigned',
+        bg: AppTheme.assignedBg,
+        text: AppTheme.assignedText,
         );
       case 'resolved':
         return (
-          label: 'Resolved',
-          bg: AppTheme.resolvedBg,
-          text: AppTheme.resolvedText,
+        label: 'Resolved',
+        bg: AppTheme.resolvedBg,
+        text: AppTheme.resolvedText,
         );
       case 'rejected':
         return (
-          label: 'Rejected',
-          bg: const Color(0xFFFEE2E2),
-          text: const Color(0xFF991B1B),
+        label: 'Rejected',
+        bg: const Color(0xFFFEE2E2),
+        text: const Color(0xFF991B1B),
         );
       default: // 'open', 'pending' or anything unexpected
         return (
-          label: 'Open',
-          bg: const Color(0xFFFEF3C7),
-          text: const Color(0xFF92400E),
+        label: 'Open',
+        bg: const Color(0xFFFEF3C7),
+        text: const Color(0xFF92400E),
         );
     }
   }
@@ -129,6 +131,9 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
     );
   }
 
+  /// Zoomable full-screen photo. Tries the large version first; if that is
+  /// not cached and there is no internet, it falls back to the detail-size
+  /// image that is already on the phone.
   void _showFullImage(String url) {
     showDialog(
       context: context,
@@ -144,17 +149,26 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                   minScale: 1,
                   maxScale: 4,
                   child: Center(
-                    child: Image.network(
-                      url,
+                    child: CachedNetworkImage(
+                      imageUrl: ImageCacheService.fullUrl(url),
+                      cacheManager: ImageCacheService.manager,
                       fit: BoxFit.contain,
-                      loadingBuilder: (context, child, progress) =>
-                          progress == null
-                          ? child
-                          : const CircularProgressIndicator(strokeWidth: 2),
-                      errorBuilder: (_, __, ___) => const Icon(
-                        Icons.broken_image_outlined,
-                        color: Colors.white54,
-                        size: 48,
+                      progressIndicatorBuilder: (context, _, progress) =>
+                          Center(
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              value: progress.progress,
+                            ),
+                          ),
+                      errorWidget: (context, _, __) => CachedNetworkImage(
+                        imageUrl: ImageCacheService.detailUrl(url),
+                        cacheManager: ImageCacheService.manager,
+                        fit: BoxFit.contain,
+                        errorWidget: (context, _, __) => const Icon(
+                          Icons.broken_image_outlined,
+                          color: Colors.white54,
+                          size: 48,
+                        ),
                       ),
                     ),
                   ),
@@ -374,6 +388,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
     );
   }
 
+  /// Detail-size photo, served from the disk cache when it is there.
   Widget _photo(String url) {
     return InkWell(
       onTap: () => _showFullImage(url),
@@ -383,30 +398,29 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
         child: SizedBox(
           width: double.infinity,
           height: 220,
-          child: Image.network(
-            url,
+          child: CachedNetworkImage(
+            imageUrl: ImageCacheService.detailUrl(url),
+            cacheManager: ImageCacheService.manager,
             fit: BoxFit.cover,
-            loadingBuilder: (context, child, progress) => progress == null
-                ? child
-                : Container(
-                    color: AppTheme.backgroundLight,
-                    child: const Center(
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                  ),
-            errorBuilder: (_, __, ___) => Container(
+            placeholder: (context, _) => Container(
+              color: AppTheme.backgroundLight,
+              child: const Center(
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+            errorWidget: (context, _, __) => Container(
               color: AppTheme.backgroundLight,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    Icons.broken_image_outlined,
+                    Icons.cloud_off_outlined,
                     color: Colors.grey.shade600,
                     size: 32,
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Could not load photo',
+                    'Photo not available offline',
                     style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ],
@@ -662,7 +676,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                         'Location',
                         t.location,
                       ),
-                      // NEW: exact coordinates right below the location
+                      // exact coordinates right below the location
                       if (t.hasCoordinates) _coordinatesRow(t),
                       if (t.address.isNotEmpty)
                         _infoRow(Icons.map_outlined, 'Address', t.address),
